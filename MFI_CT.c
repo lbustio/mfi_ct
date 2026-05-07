@@ -494,7 +494,7 @@ int main(int argc, char *argv[]) {
     read_transactions(filename, min_support, b);
     min_support = min_support * transactions_count;
 
-
+    find_maximal_frequent_patterns(min_support, b, transactions_count);
 
     // liberando espacio
     unsigned int id = 1;
