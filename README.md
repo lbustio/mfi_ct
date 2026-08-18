@@ -1,8 +1,7 @@
 # MFI-CT reproducibility package
 
-This repository accompanies the article **“MFI-CT: Hybrid Exact Backward
-Maximality Checking and Positional Bitmap Contraction for DFS-Based Maximal
-Frequent Itemset Mining.”** It contains the implementation, campaign scripts,
+This repository accompanies the article **“MFI-CT: Positional Bitmap Contraction and Subset-Indexed Backward 
+Checking for Maximal Frequent Itemset Mining.”** It contains the implementation, campaign scripts,
 per-run measurements, statistical summaries, and correctness evidence used in
 the experimental study. The manuscript source is intentionally maintained
 separately.
