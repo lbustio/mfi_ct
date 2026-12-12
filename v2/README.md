@@ -44,7 +44,14 @@ Variants used in the ablation:
   `config_h2h.json` lists the programs run at each threshold.
 - `results/ablation/`: version 2 and its four variants (1,412 runs), with the
   configuration and the SHA-256 manifest of binaries and sources.
-- `scripts/`: the runners (`bench4.py`, `bench5.py`), the aggregation script and
+- `results/screening/`: the first stage, run on a different machine, in which
+  the six competitors were run on the whole grid (3,391 runs, skipped
+  configurations excluded) to select the two fastest of each configuration.
+  The file also holds the runs of the earlier MFI-CT variant used at that stage
+  (`mfict3`, source in `src/mfi_ct_screening.c`) and of its ablation. Times of
+  this stage are not comparable with those of the other two folders because
+  the machine differs.
+- `scripts/`: the runners (`bench3.py` for the screening stage, `bench4.py`, `bench5.py`), the aggregation script and
   the scripts that produce the tables.
 
 Each configuration has one warm-up run followed by 10 repetitions when the
