@@ -1,0 +1,415 @@
+{
+ "reps": 3,
+ "warmup": 1,
+ "timeout": 300,
+ "memgb": 13,
+ "algs": [
+  "mfict8",
+  "fpmax",
+  "lcm",
+  "genmax",
+  "mafia",
+  "inla",
+  "fpmfia"
+ ],
+ "grid": {
+  "elpais": [
+   0.09,
+   0.08,
+   0.07,
+   0.06,
+   0.05,
+   0.04,
+   0.03
+  ],
+  "tdt": [
+   0.06,
+   0.05,
+   0.04,
+   0.03,
+   0.025,
+   0.02,
+   0.015
+  ],
+  "chess": [
+   0.75,
+   0.72,
+   0.69,
+   0.66,
+   0.6,
+   0.55,
+   0.5,
+   0.45,
+   0.4,
+   0.35,
+   0.3
+  ],
+  "connect": [
+   0.95,
+   0.94,
+   0.93,
+   0.92,
+   0.85,
+   0.8,
+   0.7,
+   0.6,
+   0.5,
+   0.4,
+   0.35,
+   0.3,
+   0.25,
+   0.2,
+   0.15,
+   0.1
+  ],
+  "kosarak": [
+   0.011,
+   0.01,
+   0.009,
+   0.008,
+   0.006,
+   0.004,
+   0.003,
+   0.002,
+   0.0015,
+   0.001
+  ],
+  "webdocs": [
+   0.2,
+   0.17,
+   0.15,
+   0.13,
+   0.1,
+   0.08
+  ]
+ },
+ "reps_short": 10,
+ "long_threshold_s": 60,
+ "reps_policy": "10 repetitions if the warm-up run takes < 60 s wall, otherwise 3",
+ "ablation_algs": [],
+ "ablation_grid": {
+  "elpais": [
+   0.09,
+   0.06,
+   0.03
+  ],
+  "tdt": [
+   0.06,
+   0.03,
+   0.015
+  ],
+  "chess": [
+   0.75,
+   0.5,
+   0.3
+  ],
+  "connect": [
+   0.95,
+   0.5,
+   0.15
+  ],
+  "kosarak": [
+   0.011,
+   0.004,
+   0.001
+  ],
+  "webdocs": [
+   0.2,
+   0.13,
+   0.08
+  ]
+ },
+ "variants": {
+  "mfict8": "V3=1 V3_CHECK=8 V3_LOOKAHEAD=2: as campaign-2 mfict3 plus measured per-MFI index decision (per-size list-cost estimate), index probe skipped when no indexed MFI can be a superset, bucket table created on demand (16384 buckets, x4 growth up to 1e6)",
+  "mfict8_nofhut": "as mfict8 without FHUT (V3_LOOKAHEAD=0)",
+  "mfict8_nodense": "as mfict8, always sparse (V3_DENSE=2)",
+  "mfict8_focus": "local lists only, no index (V3_CHECK=4), same binary",
+  "mfict8_hyb6": "campaign-2 hybrid rule (V3_CHECK=6), same binary"
+ },
+ "build": "gcc -O3 -march=native -flto mfi_ct8_campaign.c -lm -o bin/mfict8",
+ "per_point_algs": {
+  "elpais|0.09": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "elpais|0.08": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "elpais|0.07": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "elpais|0.06": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "elpais|0.05": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "elpais|0.04": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "elpais|0.03": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "tdt|0.06": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "tdt|0.05": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "tdt|0.04": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "tdt|0.03": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "tdt|0.025": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "tdt|0.02": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "tdt|0.015": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "chess|0.75": [
+   "mfict8",
+   "fpmax",
+   "fpmfia"
+  ],
+  "chess|0.72": [
+   "mfict8",
+   "fpmax",
+   "fpmfia"
+  ],
+  "chess|0.69": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "chess|0.66": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "chess|0.6": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "chess|0.55": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "chess|0.5": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "chess|0.45": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "chess|0.4": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "chess|0.35": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "chess|0.3": [
+   "mfict8",
+   "mafia",
+   "fpmax"
+  ],
+  "connect|0.95": [
+   "mfict8",
+   "inla",
+   "fpmfia"
+  ],
+  "connect|0.94": [
+   "mfict8",
+   "inla",
+   "fpmfia"
+  ],
+  "connect|0.93": [
+   "mfict8",
+   "inla",
+   "fpmfia"
+  ],
+  "connect|0.92": [
+   "mfict8",
+   "inla",
+   "fpmfia"
+  ],
+  "connect|0.85": [
+   "mfict8",
+   "inla",
+   "fpmfia"
+  ],
+  "connect|0.8": [
+   "mfict8",
+   "inla",
+   "fpmfia"
+  ],
+  "connect|0.7": [
+   "mfict8",
+   "fpmax",
+   "inla"
+  ],
+  "connect|0.6": [
+   "mfict8",
+   "fpmax",
+   "inla"
+  ],
+  "connect|0.5": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "connect|0.4": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "connect|0.35": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "connect|0.3": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "connect|0.25": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "connect|0.2": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "connect|0.15": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "connect|0.1": [
+   "mfict8",
+   "fpmax",
+   "mafia"
+  ],
+  "kosarak|0.011": [
+   "mfict8",
+   "inla",
+   "fpmax"
+  ],
+  "kosarak|0.01": [
+   "mfict8",
+   "inla",
+   "fpmfia"
+  ],
+  "kosarak|0.009": [
+   "mfict8",
+   "inla",
+   "fpmax"
+  ],
+  "kosarak|0.008": [
+   "mfict8",
+   "inla",
+   "fpmax"
+  ],
+  "kosarak|0.006": [
+   "mfict8",
+   "fpmax",
+   "fpmfia"
+  ],
+  "kosarak|0.004": [
+   "mfict8",
+   "fpmax",
+   "genmax"
+  ],
+  "kosarak|0.003": [
+   "mfict8",
+   "fpmax",
+   "genmax"
+  ],
+  "kosarak|0.002": [
+   "mfict8",
+   "genmax",
+   "fpmax"
+  ],
+  "kosarak|0.0015": [
+   "mfict8",
+   "genmax",
+   "fpmax"
+  ],
+  "kosarak|0.001": [
+   "mfict8",
+   "genmax",
+   "fpmax"
+  ],
+  "webdocs|0.2": [
+   "mfict8",
+   "inla",
+   "fpmax"
+  ],
+  "webdocs|0.17": [
+   "mfict8",
+   "inla",
+   "fpmax"
+  ],
+  "webdocs|0.15": [
+   "mfict8",
+   "inla",
+   "fpmax"
+  ],
+  "webdocs|0.13": [
+   "mfict8",
+   "inla",
+   "fpmax"
+  ],
+  "webdocs|0.1": [
+   "mfict8",
+   "inla",
+   "fpmax"
+  ],
+  "webdocs|0.08": [
+   "mfict8"
+  ]
+ }
+}
