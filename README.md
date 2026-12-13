@@ -1,3 +1,10 @@
+> **Branch `v2`.** This branch accompanies the article *Adaptive Maximality
+> Checking for Maximal Frequent Itemset Mining*. Everything that article uses
+> is in the folder [`v2/`](v2/README.md): the source of the miner, the
+> benchmark scripts, and the per-run measurements. The rest of this
+> repository belongs to an earlier version of the work, described below, and
+> is kept unchanged for reference.
+
 # MFI-CT reproducibility package
 
 This repository accompanies the article **“MFI-CT: Positional Bitmap Contraction and Subset-Indexed Backward 

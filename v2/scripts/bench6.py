@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Campaign runner with full traceability.
 
-Usage: bench3.py CONFIG.json OUTROOT [dataset,dataset...]
+Usage: bench6.py CONFIG.json OUTROOT [dataset,dataset...]
+
+Interleaved protocol: at each (dataset, support) every program gets one warm-up
+run, and then the measured repetitions are run in rounds. Round r runs each
+program once, in an order rotated by r, so that no program is always first
+and slow drift of the machine is spread over all programs.
 
 For every (dataset, support, algorithm, repetition) it stores, under
 OUTROOT/runs/<ds>/<sup>/<alg>/r<NN>/:
@@ -14,11 +19,12 @@ Programs run in a local scratch directory; only logs and metadata go to OUTROOT.
 """
 import os, sys, json, time, re, math, resource, subprocess, hashlib, csv, threading, socket, shutil
 
-B = '/home/user/bench'; DATA = B + '/data'
+B = os.environ.get('MFICT_BENCH', os.getcwd()); DATA = B + '/data'   # folder with bin/, data/ and work/
 NT = {'chess': 3196, 'connect': 67557, 'kosarak': 990002, 'tdt': 8169,
       'elpais': 550, 'webdocs': 1692082}
 DENSE = {'chess', 'connect'}
 SCRATCH = B + '/work'
+CPU = [l.split(':',1)[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name')][0]
 
 
 def cmd(alg, ds, sup, out):
@@ -27,6 +33,13 @@ def cmd(alg, ds, sup, out):
     E = B + '/bin/mfict_eng2'
     V = ['env', 'V3=1', 'V3_LOOKAHEAD=2']; M3 = B + '/bin/mfict3'
     M8 = B + '/bin/mfict8'
+    N = B + '/bin/mfict_v2b'   # version-2 defaults compiled in: V3=1 V3_LOOKAHEAD=2 V3_CHECK=8
+    if alg == 'mfict': return [N, f, str(sup)]
+    if alg == 'mfict_nofhut': return ['env', 'V3_LOOKAHEAD=0', N, f, str(sup)]
+    if alg == 'mfict_nodense': return ['env', 'V3_DENSE=2', N, f, str(sup)]
+    if alg == 'mfict_lists': return ['env', 'V3_CHECK=4', N, f, str(sup)]
+    if alg == 'mfict_count': return ['env', 'V3_RULE=1', N, f, str(sup)]
+    if alg == 'mfict_all': return ['env', 'V3_RULE=2', N, f, str(sup)]
     if alg == 'mfict8': return V + ['V3_CHECK=8', M8, f, str(sup)]
     if alg == 'mfict8_nofhut': return ['env', 'V3=1', 'V3_LOOKAHEAD=0', 'V3_CHECK=8', M8, f, str(sup)]
     if alg == 'mfict8_nodense': return V + ['V3_CHECK=8', 'V3_DENSE=2', M8, f, str(sup)]
@@ -157,47 +170,41 @@ def main():
     resf = root + '/results.csv'
     new = not os.path.exists(resf)
     w = open(resf, 'a', newline=''); cw = csv.writer(w)
-    if new: cw.writerow(FIELDS); w.flush()
-    reps, warm = cfg['reps'], cfg.get('warmup', 1)
+    if new: cw.writerow(FIELDS + ['round_pos']); w.flush()
     host = socket.gethostname()
+
+    def one(ds, sup, alg, r, pos):
+        """Runs (or reloads) one repetition and returns its meta dict."""
+        rd = f"{root}/runs/{ds}/{sup}/{alg}/r{r:+03d}"; mf = rd + '/meta.json'
+        if os.path.exists(mf): return json.load(open(mf))
+        d = run(alg, ds, sup, f'{SCRATCH}/{ds}_{sup}_{alg}', cfg['timeout'], cfg['memgb'])
+        os.makedirs(rd, exist_ok=True)
+        open(rd + '/stdout.log', 'w').write(d.pop('log'))
+        d.update(dataset=ds, support=sup, alg=alg, rep=r, host=host, cpu=CPU, round_pos=pos)
+        json.dump(d, open(mf + '.tmp', 'w'), indent=1); os.replace(mf + '.tmp', mf)
+        cw.writerow([ds, sup, alg, r, d['status'], d.get('mining'), d.get('total'),
+                     round(d['wall'], 6), d.get('maxrss_kb'), d.get('out_sha256'),
+                     d.get('out_count'), round(d['start_epoch'], 3), pos]); w.flush()
+        print(ds, sup, alg, r, d['status'], d.get('total'), flush=True)
+        return d
+
     for ds, sups in cfg['grid'].items():
         if only and ds not in only: continue
         dead = {}
         for sup in sups:
-            for alg in cfg['algs']:
-                if alg in cfg.get('skip', {}).get(ds, []): continue
-                if alg in cfg.get('ablation_algs', []) and sup not in cfg['ablation_grid'].get(ds, []): continue
-                base = f"{root}/runs/{ds}/{sup}/{alg}"
-                if alg in dead:
-                    mf = base + '/skipped.json'
-                    if not os.path.exists(mf):
-                        os.makedirs(base, exist_ok=True)
-                        json.dump(dict(reason=f'{dead[alg]} at a higher support'), open(mf, 'w'))
-                        cw.writerow([ds, sup, alg, '', 'skip'] + [''] * 7); w.flush()
-                    continue
-                n_reps = reps
-                for r in range(-warm, cfg.get('reps_short', reps)):
-                    if r >= n_reps: break
-                    rd = f"{base}/r{r:+03d}"
-                    mf = rd + '/meta.json'
-                    if os.path.exists(mf):
-                        m = json.load(open(mf))
-                        if m['status'] != 'ok': dead[alg] = m['status']; break
-                        if r == -warm and 'reps_short' in cfg and m['wall'] < cfg['long_threshold_s']:
-                            n_reps = cfg['reps_short']
-                        continue
-                    d = run(alg, ds, sup, f'{SCRATCH}/{ds}_{sup}_{alg}', cfg['timeout'], cfg['memgb'])
-                    os.makedirs(rd, exist_ok=True)
-                    open(rd + '/stdout.log', 'w').write(d.pop('log'))
-                    d.update(dataset=ds, support=sup, alg=alg, rep=r, host=host)
-                    json.dump(d, open(mf + '.tmp', 'w'), indent=1); os.replace(mf + '.tmp', mf)
-                    cw.writerow([ds, sup, alg, r, d['status'], d.get('mining'), d.get('total'),
-                                 round(d['wall'], 6), d.get('maxrss_kb'), d.get('out_sha256'),
-                                 d.get('out_count'), round(d['start_epoch'], 3)]); w.flush()
-                    print(ds, sup, alg, r, d['status'], d.get('total'), flush=True)
-                    if d['status'] != 'ok': dead[alg] = d['status']; break
-                    if r == -warm and 'reps_short' in cfg and d['wall'] < cfg['long_threshold_s']:
-                        n_reps = cfg['reps_short']
+            algs = [a for a in cfg['per_point_algs'].get(f'{ds}|{sup}', []) if a not in dead]
+            nreps = {}
+            for pos, alg in enumerate(algs):            # warm-up, discarded
+                m = one(ds, sup, alg, -1, pos)
+                if m['status'] != 'ok': dead[alg] = m['status']; continue
+                nreps[alg] = cfg['reps_short'] if m['wall'] < cfg['long_threshold_s'] else cfg['reps']
+            for r in range(cfg['reps_short']):          # measured rounds, rotated order
+                live = [a for a in algs if a in nreps and a not in dead and r < nreps[a]]
+                if not live: break
+                k = r % len(live); order = live[k:] + live[:k]
+                for pos, alg in enumerate(order):
+                    m = one(ds, sup, alg, r, pos)
+                    if m['status'] != 'ok': dead[alg] = m['status']
 
 
 if __name__ == '__main__':

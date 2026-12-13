@@ -3,94 +3,9 @@
  "warmup": 1,
  "timeout": 300,
  "memgb": 13,
- "algs": [
-  "mfict8",
-  "mfict8_nofhut",
-  "mfict8_nodense",
-  "mfict8_focus",
-  "mfict8_hyb6"
- ],
- "grid": {
-  "elpais": [
-   0.09,
-   0.08,
-   0.07,
-   0.06,
-   0.05,
-   0.04,
-   0.03
-  ],
-  "tdt": [
-   0.06,
-   0.05,
-   0.04,
-   0.03,
-   0.025,
-   0.02,
-   0.015
-  ],
-  "chess": [
-   0.75,
-   0.72,
-   0.69,
-   0.66,
-   0.6,
-   0.55,
-   0.5,
-   0.45,
-   0.4,
-   0.35,
-   0.3
-  ],
-  "connect": [
-   0.95,
-   0.94,
-   0.93,
-   0.92,
-   0.85,
-   0.8,
-   0.7,
-   0.6,
-   0.5,
-   0.4,
-   0.35,
-   0.3,
-   0.25,
-   0.2,
-   0.15,
-   0.1
-  ],
-  "kosarak": [
-   0.011,
-   0.01,
-   0.009,
-   0.008,
-   0.006,
-   0.004,
-   0.003,
-   0.002,
-   0.0015,
-   0.001
-  ],
-  "webdocs": [
-   0.2,
-   0.17,
-   0.15,
-   0.13,
-   0.1,
-   0.08
-  ]
- },
  "reps_short": 10,
  "long_threshold_s": 60,
- "reps_policy": "10 repetitions if the warm-up run takes < 60 s wall, otherwise 3",
- "ablation_algs": [
-  "mfict8_nofhut",
-  "mfict8_nodense",
-  "mfict8_focus",
-  "mfict8_hyb6"
- ],
- "ablation_grid": {
+ "grid": {
   "elpais": [
    0.09,
    0.06,
@@ -122,12 +37,161 @@
    0.08
   ]
  },
- "variants": {
-  "mfict8": "V3=1 V3_CHECK=8 V3_LOOKAHEAD=2: as campaign-2 mfict3 plus measured per-MFI index decision (per-size list-cost estimate), index probe skipped when no indexed MFI can be a superset, bucket table created on demand (16384 buckets, x4 growth up to 1e6)",
-  "mfict8_nofhut": "as mfict8 without FHUT (V3_LOOKAHEAD=0)",
-  "mfict8_nodense": "as mfict8, always sparse (V3_DENSE=2)",
-  "mfict8_focus": "local lists only, no index (V3_CHECK=4), same binary",
-  "mfict8_hyb6": "campaign-2 hybrid rule (V3_CHECK=6), same binary"
+ "reps_policy": "10 repetitions if the warm-up run takes < 60 s wall, otherwise 3",
+ "protocol": "interleaved: one warm-up per program, then rounds; round r runs every program once in an order rotated by r",
+ "build": "gcc -O3 -march=native -flto mfi_ct_v2b.c -lm -o bin/mfict_v2b",
+ "per_point_algs": {
+  "elpais|0.09": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "elpais|0.06": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "elpais|0.03": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "tdt|0.06": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "tdt|0.03": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "tdt|0.015": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "chess|0.75": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "chess|0.5": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "chess|0.3": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "connect|0.95": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "connect|0.5": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "connect|0.15": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "kosarak|0.011": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "kosarak|0.004": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "kosarak|0.001": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "webdocs|0.2": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "webdocs|0.13": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ],
+  "webdocs|0.08": [
+   "mfict",
+   "mfict_lists",
+   "mfict_count",
+   "mfict_all",
+   "mfict_nofhut",
+   "mfict_nodense"
+  ]
  },
- "build": "gcc -O3 -march=native -flto mfi_ct8_campaign.c -lm -o bin/mfict8"
+ "variants": {
+  "mfict": "defaults",
+  "mfict_lists": "V3_CHECK=4: local lists only",
+  "mfict_count": "V3_RULE=1: same program, index decision by comparison of counts",
+  "mfict_all": "V3_RULE=2: same program, every MFI within the length limit is indexed",
+  "mfict_nofhut": "V3_LOOKAHEAD=0",
+  "mfict_nodense": "V3_DENSE=2"
+ }
 }

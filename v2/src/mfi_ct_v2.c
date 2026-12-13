@@ -863,7 +863,7 @@ static void index_insert_items(const unsigned int* items, unsigned int count, ui
 }
 /* mode 8: the bucket table is created on the first indexed MFI and grows (x4, full rehash of the indexed MFIs)
  * when references exceed 2 buckets each; the cap is the configured table size. Output is unaffected. */
-static int v3_check = 0; static unsigned int v8_cap = 0; static uint32_t* v8_ids = NULL; static size_t v8_n = 0, v8_capn = 0;
+static int v3_check = 8; static int v8_rule = 0; /* 0 measured costs, 1 comparison of counts, 2 index every MFI within the length limit */ static unsigned int v8_cap = 0; static uint32_t* v8_ids = NULL; static size_t v8_n = 0, v8_capn = 0;
 static void v8_rehash(unsigned int newsize) {
 	for (unsigned int i = 0; i < hash_table_size; i++) free(bloom[i].sets);
 	free(bloom); hash_table_size = newsize; bloom = (Bloom*) calloc(hash_table_size, sizeof(Bloom));
@@ -1051,7 +1051,7 @@ static inline unsigned int v3_andpop(const unsigned int* a, const unsigned int* 
 }
 #define V3F (v3_check >= 4 && v3_check <= 8)
 static MaximalList* v3_lm; static uint64_t* v3_bits = NULL; static size_t v3_bits_cap = 0; static unsigned int v3_bw = 0; static uint64_t v3_focus_scans = 0;
-static int v3_enabled = 0, v3_lookahead = 0, v3_fhut = 0; /* check: 0 index,1 linear,2 direct,3 adaptive */
+static int v3_enabled = 1, v3_lookahead = 2, v3_fhut = 0; /* check: 0 index,1 linear,2 direct,3 adaptive */
 static uint64_t v3_budget = (uint64_t)1 << 26;
 static double v3_ratio = -1.0; static int v3_online = 0; static double v3_ins_t = 0, v3_ins_refs = 0, v3_dir_t = 0, v3_dir_w = 0; static uint64_t v3_ratio_updates = 0; static double v3_cd_sum = 0.0; static uint64_t v3_mfis = 0; static Block* v3_fh[2]; static size_t v3_fh_cap = 0;
 static uint64_t v3_refs = 0;
@@ -1187,6 +1187,8 @@ static void v3_store(const uint32_t* sorted, unsigned int n, unsigned int sup, u
 		if (v3_ins_refs < 4096.0) { idx = (refs <= 256.0); v3_m7_explore += idx; }
 		else if (v3_scan_n < 65536.0) { if (refs > mg) idx = 0; }
 		else if ((v3_ins_t / v3_ins_refs) * refs > (v3_scan_t / v3_scan_n) * mh) idx = 0;
+		if (v8_rule == 1) { double mc = (double)v3_focus_scans / (double)(v3_mfis ? v3_mfis : 1); idx = !(refs > mc); }
+		else if (v8_rule == 2) idx = 1;
 	}
 	if (idx && v3_check == 7) {
 		double refs = (double)((((uint64_t)1) << n) - 2U);
@@ -1485,6 +1487,8 @@ int main(int argc, char *argv[]) {
 	  if ((e = getenv("V3"))) v3_enabled = atoi(e);
 	  if ((e = getenv("V3_LOOKAHEAD"))) v3_lookahead = atoi(e);
 	  if ((e = getenv("V3_CHECK"))) v3_check = atoi(e);
+	  if ((e = getenv("V3_RULE"))) v8_rule = atoi(e);
+	  if (!v3_enabled && !getenv("V3_CHECK")) v3_check = 0;
 	  if ((e = getenv("V3_RATIO"))) v3_ratio = atof(e);
 	  if ((e = getenv("V3_BUDGET"))) v3_budget = strtoull(e, NULL, 10); }
 	if (argc < 3) {

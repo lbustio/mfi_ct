@@ -26,9 +26,9 @@
   "data/kosarak.dat": "b7855ba155567d52390aa2a9eb09bb91ca27b5c737d358010501038f42d13dcf",
   "data/tdt.dat": "01c235bdf1a330822b7ce9acd41501f6796f636c7200e633548e11a09420a539",
   "data/webdocs.dat": "ab0f87cd26b9ecdce9a3e08a78e2f1609bf30cb71fa6c11f59d11a00663dc7cd",
-  "/mnt/project-files/mfict_campaign2/provenance/Mafia-1.4.tar.gz": "682a696508d6e48e0ca6a48ea562625e8c4dfa5e6195041e2e305dd8ac85cd50",
-  "/mnt/project-files/mfict_campaign2/provenance/aggregate.py": "cd6f2ecb5fd6d5d20063a68dab6d783a7302d9b92fa3a567a405c23b40cc26d8",
-  "/mnt/project-files/mfict_campaign2/provenance/bench3.py": "96b82e7b010503051472d169483f0d106774348f4261bd6d11e758abe2378126",
-  "/mnt/project-files/mfict_campaign2/provenance/mfi_ct3_campaign.c": "d9e0a0a61beb6fcc1e93b7a963137b7652ae7e6bd01b052231722a74148daffb",
-  "/mnt/project-files/mfict_campaign2/provenance/v3_devtests_run.py": "f1a9f643ba1e1112ebf250d78e86d255f389285e8b41c2f591b810baa3c0adb8"
+  "Mafia-1.4.tar.gz": "682a696508d6e48e0ca6a48ea562625e8c4dfa5e6195041e2e305dd8ac85cd50",
+  "aggregate.py": "cd6f2ecb5fd6d5d20063a68dab6d783a7302d9b92fa3a567a405c23b40cc26d8",
+  "bench3.py": "96b82e7b010503051472d169483f0d106774348f4261bd6d11e758abe2378126",
+  "mfi_ct3_campaign.c": "d9e0a0a61beb6fcc1e93b7a963137b7652ae7e6bd01b052231722a74148daffb",
+  "v3_devtests_run.py": "f1a9f643ba1e1112ebf250d78e86d255f389285e8b41c2f591b810baa3c0adb8"
 }}

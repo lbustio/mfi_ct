@@ -14,7 +14,7 @@ Programs run in a local scratch directory; only logs and metadata go to OUTROOT.
 """
 import os, sys, json, time, re, math, resource, subprocess, hashlib, csv, threading, socket, shutil
 
-B = '/home/user/bench'; DATA = B + '/data'
+B = os.environ.get('MFICT_BENCH', os.getcwd()); DATA = B + '/data'   # folder with bin/, data/ and work/
 NT = {'chess': 3196, 'connect': 67557, 'kosarak': 990002, 'tdt': 8169,
       'elpais': 550, 'webdocs': 1692082}
 DENSE = {'chess', 'connect'}

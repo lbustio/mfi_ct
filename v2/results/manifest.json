@@ -1,0 +1,20 @@
+{
+ "created": "2026-12-13T01:37:41Z",
+ "binaries": {
+  "mfict_v2b": "c42e8e5d5c99f58e2b88bf0f00387dd72118e6e817f5003612abb4438d21fd58",
+  "fpmax": "a061d505ba69fe4775f077bf4db5f0f9db40a92a2fe8d97202f4b01ce335d1a8",
+  "mafia": "7b35c5a590785561065b0f43fae0d21d684ed2e5a91c204c38a06f492790a16a",
+  "inla": "025506ec649c4f0f11de0c653b72459c546f8644e86bacad2321a83df017d90a",
+  "fpmfia": "eee7c3e4d9d095987d4ccfe300e35a78e1870d9f532cea9b6ccff75987766938",
+  "lcm": "598fea7d6888a58fb1a3c955b52b16b41871b54a3d9c40bdd465ab61370994bb",
+  "memrun": "35f933a37941e02c53d7e5f4cd13fd850ba7b79aee344aab8855648c5fdf1fc6"
+ },
+ "sources": {
+  "mfi_ct_v2b.c": "150d9c0d97533dcc21fab1e5a08910b70c1bd92e2cce22a958361e9483268f70",
+  "bench6.py": "74d168acc5ef2bad4a2d5dddea107ef05063ce50d0b36e22e7be369da5fbc75e"
+ },
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+ "note": "mfi_ct_v2b.c = mfi_ct8_campaign.c with the version-2 switches as compiled defaults and the V3_RULE switch; outputs verified identical to mfict8 on 8 configurations before launch",
+ "plan": "session A (h2h, interleaved), ablation (interleaved), session B (h2h, interleaved)"
+}
